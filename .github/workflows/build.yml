@@ -5,7 +5,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -q "firevr (1).zip"
+        with: { fetch-depth: 0 }
+      - name: Extrair o zip mais novo
+        run: |
+          for z in *.zip; do echo "$(git log -1 --format=%ct -- "$z")|$z"; done | sort -n | cut -d'|' -f2 | while IFS= read -r z; do unzip -qo "$z"; done
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 17 }
       - uses: gradle/actions/setup-gradle@v4
